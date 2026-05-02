@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: loja_filas_postgres
+    environment:
+      POSTGRES_DB: loja_filas
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    container_name: loja_filas_api
+    depends_on:
+      - postgres
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/loja_filas
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "8080:8080"
